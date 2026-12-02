@@ -36,6 +36,12 @@ class Settings(BaseSettings):
     # CORS
     BACKEND_CORS_ORIGINS: str = "http://localhost:5173"
 
+    # Password reset email (Resend)
+    FRONTEND_BASE_URL: str = "http://localhost:5173"
+    RESEND_API_KEY: str | None = None
+    PASSWORD_RESET_FROM_EMAIL: str = ""
+    PASSWORD_RESET_TOKEN_TTL_MINUTES: int = 30
+
     # Storage
     UPLOAD_DIR: str = "uploads"
     MAX_UPLOAD_SIZE_BYTES: int = 10 * 1024 * 1024  # 10 MB

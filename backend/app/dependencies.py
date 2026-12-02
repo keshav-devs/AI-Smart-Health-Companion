@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.models.user import User
-from app.services.auth import decode_access_token, get_user_by_id
+from app.services.auth import decode_access_token, decode_access_token_version, get_user_by_id
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -44,6 +44,12 @@ async def get_current_user(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="User not found.",
+        )
+
+    if decode_access_token_version(raw_token) != user.auth_version:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Session is no longer valid. Please sign in again.",
         )
 
     return user

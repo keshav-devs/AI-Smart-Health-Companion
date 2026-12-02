@@ -29,6 +29,12 @@ services:
         sync: false
       - key: GEOAPIFY_API_KEY
         sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: PASSWORD_RESET_FROM_EMAIL
+        sync: false
+      - key: FRONTEND_BASE_URL
+        value: https://healthapp-frontend-cftm.onrender.com
       - key: BACKEND_CORS_ORIGINS
         value: https://healthapp-frontend-cftm.onrender.com
       - key: UPLOAD_DIR

@@ -23,6 +23,19 @@ class LoginRequest(BaseModel):
     password: str = Field(min_length=1)
 
 
+class ForgotPasswordRequest(BaseModel):
+    """Body for POST /forgot-password."""
+
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    """Body for POST /reset-password."""
+
+    token: str = Field(min_length=32, max_length=200)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
 # ── Responses ─────────────────────────────────────────────────────────
 
 class UserResponse(BaseModel):

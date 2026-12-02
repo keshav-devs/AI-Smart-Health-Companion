@@ -12,6 +12,8 @@ import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
 
 import { LoginPage } from "@/pages/LoginPage";
 import { RegisterPage } from "@/pages/RegisterPage";
+import { ForgotPasswordPage } from "@/pages/ForgotPasswordPage";
+import { ResetPasswordPage } from "@/pages/ResetPasswordPage";
 import { DashboardPage } from "@/pages/DashboardPage";
 import { ReportsListPage } from "@/pages/ReportsListPage";
 import { ReportUploadPage } from "@/pages/ReportUploadPage";
@@ -60,6 +62,8 @@ function AppRoutes() {
       {/* Public routes */}
       <Route path="/login" element={<GuestOnly><LoginPage /></GuestOnly>} />
       <Route path="/register" element={<GuestOnly><RegisterPage /></GuestOnly>} />
+      <Route path="/forgot-password" element={<GuestOnly><ForgotPasswordPage /></GuestOnly>} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
 
       {/* Protected routes */}
       <Route path="/dashboard" element={<Protected><DashboardPage /></Protected>} />

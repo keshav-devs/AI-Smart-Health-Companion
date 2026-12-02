@@ -9,4 +9,5 @@ from app.models.journal import JournalEntry  # noqa: F401
 from app.models.doctor_question import DoctorQuestion  # noqa: F401
 from app.models.contact import Contact  # noqa: F401
 from app.models.notification import Notification  # noqa: F401
+from app.models.password_reset_token import PasswordResetToken  # noqa: F401
 

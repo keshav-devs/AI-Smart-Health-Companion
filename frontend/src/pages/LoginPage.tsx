@@ -67,6 +67,15 @@ export function LoginPage() {
           {...register("password")}
         />
 
+        <div className="-mt-2 text-right">
+          <Link
+            to="/forgot-password"
+            className="text-sm font-medium text-primary-600 hover:text-primary-700 underline underline-offset-2"
+          >
+            Forgot password?
+          </Link>
+        </div>
+
         <Button type="submit" isLoading={isSubmitting} className="w-full">
           Sign in
         </Button>
