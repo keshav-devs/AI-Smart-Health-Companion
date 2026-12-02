@@ -35,11 +35,12 @@ export function Button({
   isLoading = false,
   children,
   disabled,
+  className = "",
   ...props
 }: ButtonProps) {
   return (
     <button
-      className={`${baseClasses} ${variants[variant]} ${sizes[size]}`}
+      className={`${baseClasses} ${variants[variant]} ${sizes[size]} ${className}`.trim()}
       disabled={disabled || isLoading}
       {...props}
     >
